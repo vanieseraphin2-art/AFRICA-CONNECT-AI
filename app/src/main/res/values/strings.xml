@@ -1,0 +1,50 @@
+<resources>
+    <string name="app_name">Afro Connect AI</string>
+    <string name="app_tagline">Connecter les talents, les idées et l\'intelligence artificielle à travers l\'Afrique et la diaspora.</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_feed">Fil</string>
+    <string name="nav_live">Live</string>
+    <string name="nav_network">Réseau</string>
+    <string name="nav_assistant">IA</string>
+    <string name="nav_projects">Projets</string>
+    <string name="nav_monetization">Cadeaux &amp; Revenus</string>
+    <string name="nav_profile">Profil</string>
+    <string name="cd_open_projects">Ouvrir mes projets</string>
+    <string name="cd_open_monetization">Ouvrir mon portefeuille, cadeaux et monétisation</string>
+    <string name="cd_open_profile">Ouvrir mon profil et paramètres</string>
+    <string name="cd_send_gift">Envoyer un cadeau</string>
+
+    <string name="sign_in_google">Continuer avec Google</string>
+    <string name="sign_in_subtitle">Connexion sécurisée • Vos données restent privées</string>
+    <string name="privacy_policy_title">Politique de confidentialité</string>
+    <string name="terms_title">Conditions d\'utilisation</string>
+    <string name="sign_out">Se déconnecter</string>
+    <string name="delete_account">Supprimer mon compte et mes données</string>
+    <string name="export_data">Exporter mes données</string>
+
+    <string name="cd_brand_logo">Logo Afro Connect AI</string>
+    <string name="cd_auth_hero">Illustration panafricaine futuriste</string>
+    <string name="cd_hub_banner">Bannière réseau Afro Connect AI</string>
+    <string name="cd_ai_studio">Illustration studio IA créatif</string>
+    <string name="cd_attach_image">Joindre une image</string>
+    <string name="cd_send_message">Envoyer le message</string>
+    <string name="cd_remove_image">Retirer l\'image jointe</string>
+    <string name="cd_clear_chat">Effacer l\'historique</string>
+    <string name="cd_add_project">Ajouter un projet</string>
+    <string name="cd_share_project">Partager ce projet</string>
+    <string name="cd_edit_project">Modifier ce projet</string>
+    <string name="cd_delete_project">Supprimer ce projet</string>
+    <string name="cd_back">Retour</string>
+    <string name="cd_close">Fermer</string>
+    <string name="cd_camera_toggle_on">Activer la caméra</string>
+    <string name="cd_camera_toggle_off">Couper la caméra</string>
+    <string name="cd_camera_switch">Inverser la caméra avant ou arrière</string>
+    <string name="cd_camera_flash_on">Activer le flash</string>
+    <string name="cd_camera_flash_off">Couper le flash</string>
+    <string name="cd_camera_expand">Agrandir l\'aperçu caméra</string>
+    <string name="cd_camera_collapse">Réduire l\'aperçu caméra</string>
+    <string name="cd_live_camera_feed">Aperçu vidéo en direct de l\'hôte</string>
+    <string name="live_camera_badge">Caméra</string>
+
+    <string name="play_contact_email">contact@afroconnect-ai.app</string>
+</resources>

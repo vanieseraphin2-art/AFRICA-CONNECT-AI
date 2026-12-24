@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner-only profile document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "headline": { "type": "string" },
+        "country": { "type": "string" },
+        "sector": { "type": "string", "enum": ["TECH", "BUSINESS", "CULTURE", "EDUCATION", "IMPACT"] },
+        "bio": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "PII-free creator profile visible to authenticated community members for discovery, followers, and following.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "headline": { "type": "string" },
+        "country": { "type": "string" },
+        "sector": { "type": "string", "enum": ["TECH", "BUSINESS", "CULTURE", "EDUCATION", "IMPACT"] },
+        "bio": { "type": "string" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "postsCount": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "sector", "followersCount", "followingCount", "postsCount", "updatedAt"]
+    },
+    "FollowRelation": {
+      "title": "FollowRelation",
+      "description": "Directional follower -> target edge keyed as {followerId}_{targetId}.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "targetId", "createdAt"]
+    },
+    "Publication": {
+      "title": "Publication",
+      "description": "Community post/publication visible to authenticated members.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHeadline": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["TECH", "BUSINESS", "CULTURE", "EDUCATION", "IMPACT"] },
+        "tags": { "type": "array" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "content", "category", "likesCount", "commentsCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "LikedPostRef": {
+      "title": "LikedPostRef",
+      "description": "Per-user liked post marker under /users/{userId}/likedPosts/{postId}.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "postId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "postId", "createdAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "Comment under a community publication.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "text", "createdAt"]
+    },
+    "LiveRoom": {
+      "title": "LiveRoom",
+      "description": "Real-time community live discussion/Q&A room.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "category": { "type": "string", "enum": ["TECH", "BUSINESS", "CULTURE", "EDUCATION", "IMPACT"] },
+        "status": { "type": "string", "enum": ["LIVE", "SCHEDULED", "ENDED"] },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "viewersCount": { "type": "integer" },
+        "reactionsCount": { "type": "integer" },
+        "cameraEnabled": { "type": "boolean" },
+        "cameraFacing": { "type": "string", "enum": ["FRONT", "BACK"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "hostName", "title", "topic", "category", "status", "visibility", "viewersCount", "reactionsCount", "createdAt", "updatedAt"]
+    },
+    "LiveCameraFrame": {
+      "title": "LiveCameraFrame",
+      "description": "Low-bandwidth live host camera preview snapshot stored separately from room metadata.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "hostId": { "type": "string" },
+        "frameData": { "type": "string" },
+        "cameraFacing": { "type": "string", "enum": ["FRONT", "BACK"] },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "hostId", "frameData", "cameraFacing", "active", "updatedAt"]
+    },
+    "LiveMessage": {
+      "title": "LiveMessage",
+      "description": "Live chat message or reaction inside a live room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "kind": { "type": "string", "enum": ["CHAT", "REACTION", "SYSTEM", "GIFT"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "text", "kind", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Write-only UGC safety report for Google Play compliance.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["POST", "LIVE", "PROFILE"] },
+        "targetId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "createdAt"]
+    },
+    "ProjectCard": {
+      "title": "ProjectCard",
+      "description": "Owner-only project and pitch card.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "category": { "type": "string", "enum": ["TECH", "BUSINESS", "CULTURE", "EDUCATION", "IMPACT"] },
+        "status": { "type": "string", "enum": ["IDEA", "IN_PROGRESS", "ACTIVE"] },
+        "targetAudience": { "type": "string" },
+        "nextSteps": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "summary", "category", "status", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Owner-only AI assistant chat turn.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "MODEL"] },
+        "mode": { "type": "string", "enum": ["GENERAL", "BUSINESS", "CAREER", "CULTURE"] },
+        "text": { "type": "string" },
+        "attachedImageFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "mode", "text", "createdAt"]
+    },
+    "Wallet": {
+      "title": "Wallet",
+      "description": "Owner-only virtual token wallet initialized with a 100-coin welcome bonus.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "coinsBalance": { "type": "integer" },
+        "spentCoins": { "type": "integer" },
+        "monetizationEnabled": { "type": "boolean" },
+        "supportGoal": { "type": "string" },
+        "tier": { "type": "string", "enum": ["FREE", "PRO"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "coinsBalance", "spentCoins", "monetizationEnabled", "tier", "createdAt", "updatedAt"]
+    },
+    "VirtualGift": {
+      "title": "VirtualGift",
+      "description": "Immutable gift receipt verified atomically against sender wallet debit.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "giftType": { "type": "string", "enum": ["GOLDEN_HEART", "AFRICAN_COFFEE", "GOLD_DRUM", "ROYAL_CROWN", "PAN_AFRICAN_STAR"] },
+        "giftLabel": { "type": "string" },
+        "giftEmoji": { "type": "string" },
+        "amount": { "type": "integer" },
+        "contextType": { "type": "string", "enum": ["LIVE", "POST", "PROFILE"] },
+        "contextId": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "recipientId", "recipientName", "giftType", "giftLabel", "giftEmoji", "amount", "contextType", "createdAt"]
+    },
+    "PayoutRequest": {
+      "title": "PayoutRequest",
+      "description": "Creator payout review request starting at 500 received coins.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "amountCoins": { "type": "integer" },
+        "payoutMethod": { "type": "string", "enum": ["MOBILE_MONEY", "BANK_TRANSFER", "PAYPAL"] },
+        "contactHandle": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING_REVIEW"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "amountCoins", "payoutMethod", "contactHandle", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private user profile." },
+    "/users/{userId}/projects/{projectId}": { "schema": { "$ref": "#/entities/ProjectCard" }, "description": "Owner-only project cards." },
+    "/users/{userId}/chats/{messageId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "Owner-only AI chat history." },
+    "/users/{userId}/likedPosts/{postId}": { "schema": { "$ref": "#/entities/LikedPostRef" }, "description": "Owner-only liked post markers." },
+    "/public_profiles/{userId}": { "schema": { "$ref": "#/entities/PublicProfile" }, "description": "PII-free community creator cards." },
+    "/follows/{followId}": { "schema": { "$ref": "#/entities/FollowRelation" }, "description": "Follower-to-target subscription edges." },
+    "/posts/{postId}": { "schema": { "$ref": "#/entities/Publication" }, "description": "Community publications feed." },
+    "/posts/{postId}/comments/{commentId}": { "schema": { "$ref": "#/entities/PostComment" }, "description": "Publication comments." },
+    "/live_rooms/{roomId}": { "schema": { "$ref": "#/entities/LiveRoom" }, "description": "Community live Q&A sessions." },
+    "/live_rooms/{roomId}/messages/{messageId}": { "schema": { "$ref": "#/entities/LiveMessage" }, "description": "Live session chat messages." },
+    "/live_rooms/{roomId}/stream/{docId}": { "schema": { "$ref": "#/entities/LiveCameraFrame" }, "description": "Host-only live camera preview frame subdocument." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/ModerationReport" }, "description": "UGC safety reports." },
+    "/wallets/{userId}": { "schema": { "$ref": "#/entities/Wallet" }, "description": "Owner-only virtual token wallets." },
+    "/gifts/{giftId}": { "schema": { "$ref": "#/entities/VirtualGift" }, "description": "Immutable virtual gift transactions." },
+    "/payout_requests/{requestId}": { "schema": { "$ref": "#/entities/PayoutRequest" }, "description": "Creator payout requests pending review." }
+  }
+}

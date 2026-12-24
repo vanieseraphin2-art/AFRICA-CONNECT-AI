@@ -1,0 +1,6 @@
+{
+  "name": "Afro Connect AI",
+  "description": "Assistant IA communautaire, réseau d'opportunités et hub créatif panafricain prêt pour Google Play.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
